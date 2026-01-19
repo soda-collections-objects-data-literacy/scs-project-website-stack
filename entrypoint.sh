@@ -1,10 +1,10 @@
 #!/bin/bash
-set -e
+
 
 # Wait for database to be ready.
 waitForDatabase() {
   echo "Waiting for database to be ready..."
-  until mysql -h"${DB_HOST}" -P"${DB_PORT}" -u"${SAMMLUNGEN_IO_DB_USER}" -p"${SAMMLUNGEN_IO_DB_PASSWORD}" -e "SELECT 1" "${SAMMLUNGEN_IO_DB_NAME}" >/dev/null 2>&1; do
+  until mysql -h"${DB_HOST}" -P"${DB_PORT}" -u"${DB_USER}" -p"${DB_PASSWORD}" -e "SELECT 1" "${DB_NAME}" >/dev/null 2>&1; do
     echo "Database is unavailable - sleeping"
     sleep 2
   done
@@ -14,7 +14,7 @@ waitForDatabase() {
 # Check if Drupal is installed by checking if database tables exist.
 isDrupalInstalled() {
   echo "Checking if Drupal is installed..."
-  tableCount=$(mysql -h"${DB_HOST}" -P"${DB_PORT}" -u"${SAMMLUNGEN_IO_DB_USER}" -p"${SAMMLUNGEN_IO_DB_PASSWORD}" "${SAMMLUNGEN_IO_DB_NAME}" -e "SHOW TABLES LIKE 'users';" 2>/dev/null | wc -l)
+  tableCount=$(mysql -h"${DB_HOST}" -P"${DB_PORT}" -u"${DB_USER}" -p"${DB_PASSWORD}" "${DB_NAME}" -e "SHOW TABLES LIKE 'users';" 2>/dev/null | wc -l)
   if [ "$tableCount" -gt 1 ]; then
     echo "Drupal appears to be installed (found users table)."
     return 0
@@ -48,9 +48,9 @@ importDatabase() {
   echo "Importing database..."
 
   # Import with force flag to continue on errors, and set session variables.
-  mysql -h"${DB_HOST}" -P"${DB_PORT}" -u"${SAMMLUNGEN_IO_DB_USER}" -p"${SAMMLUNGEN_IO_DB_PASSWORD}" --force \
+  mysql -h"${DB_HOST}" -P"${DB_PORT}" -u"${DB_USER}" -p"${DB_PASSWORD}" --force \
     --init-command="SET SESSION FOREIGN_KEY_CHECKS=0; SET SESSION SQL_MODE='NO_AUTO_VALUE_ON_ZERO';" \
-    "${SAMMLUNGEN_IO_DB_NAME}" < "$sqlFile"
+    "${DB_NAME}" < "$sqlFile"
 
   echo "Database import completed."
 }
