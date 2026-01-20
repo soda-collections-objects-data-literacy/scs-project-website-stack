@@ -61,7 +61,7 @@ RUN { \
     echo 'redis.session.lock_retries=100'; \
     echo 'redis.session.lock_wait_time=5000'; \
     echo 'session.save_handler = redis'; \
-    echo 'session.save_path = "tcp://scs-project-page-redis:6379?database=2"'; \
+    echo 'session.save_path = "tcp://scs-project-website--redis:6379?database=2"'; \
     } >> /usr/local/etc/php/conf.d/zz-redis-custom.ini;
 
 # Install apcu

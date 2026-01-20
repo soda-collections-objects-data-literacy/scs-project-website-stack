@@ -3,7 +3,7 @@ vcl 4.1;
 import std;
 
 backend default {
-    .host = "scs-project-page--drupal";
+    .host = "scs-project-website--drupal";
     .port = "80";
     .connect_timeout = 600s;
     .first_byte_timeout = 600s;
@@ -13,7 +13,7 @@ backend default {
 
 acl purge {
     "localhost";
-    "scs-project-page--drupal";
+    "scs-project-website--drupal";
 }
 
 sub vcl_recv {

@@ -7,7 +7,7 @@ SCS_DOMAIN=dev-scs.sammlungen.io
 
 # Database (for sammlungen.io service)
 DB_DRIVER=mysql
-DB_HOST=scs-project-page--database
+DB_HOST=scs-project-website--database
 DB_NAME=sammlungenio
 DB_PASSWORD=sammlungenio
 DB_PORT=3306
