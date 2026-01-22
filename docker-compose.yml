@@ -19,7 +19,7 @@ services:
       DB_PASSWORD: ${PROJECT_WEBSITE_DB_PASSWORD}
       DB_PORT: ${PROJECT_WEBSITE_DB_PORT}
       DB_USER: ${PROJECT_WEBSITE_DB_USER}
-      REDIS_HOST: scs-project-page--redis
+      REDIS_HOST: scs-project-website--redis
       REDIS_PORT: 6379
     ports:
       - ${PROJECT_WEBSITE_PORT:-8080}:80
@@ -122,7 +122,7 @@ services:
     tmpfs:
       - /var/lib/varnish/varnishd:exec,uid=999,gid=999
     ports:
-      - ${VARNISH_PORT:-80}:80
+      - ${VARNISH_PORT:-3099}:80
     deploy:
       resources:
         limits:
