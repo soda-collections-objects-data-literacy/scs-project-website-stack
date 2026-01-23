@@ -3,7 +3,7 @@ MODE=production
 
 # Traefik / Domain Configuration
 SAMMLUNGEN_IO_SUBDOMAIN=soda
-SCS_DOMAIN=dev-scs.sammlungen.io
+SCS_FULL_DOMAIN=dev-scs.sammlungen.io
 
 # Database (for sammlungen.io service)
 DB_DRIVER=mysql
@@ -14,13 +14,13 @@ DB_PORT=3306
 DB_USER=sammlungenio
 
 # Parent Database Configuration (for pre-install script)
-DB_ROOT_PASSWORD=change_this_root_password
+DB_ROOT_PASSWORD=
 SAMMLUNGEN_IO_DB_NAME=sammlungenio
 SAMMLUNGEN_IO_DB_PASSWORD=sammlungenio
 SAMMLUNGEN_IO_DB_USER=sammlungenio
 
 # Drupal
-DRUPAL_PASSWORD=change_this_admin_password
+DRUPAL_PASSWORD=
 DRUPAL_SITE_NAME=Sammlungen.io
 DRUPAL_USER=admin
 
