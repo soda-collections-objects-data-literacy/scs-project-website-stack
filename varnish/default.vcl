@@ -116,6 +116,14 @@ sub vcl_recv {
 # -------------------------
 sub vcl_backend_response {
 
+    # Don't cache 200 with very small body (likely error/empty page)
+    if (beresp.status == 200 && beresp.http.Content-Length ~ "^[0-9]{1,5}$") {
+        if (std.integer(beresp.http.Content-Length, 0) < 500) {
+            set beresp.uncacheable = true;
+            return (deliver);
+        }
+    }
+
     # -------------------------
     # Grace mode (serve stale if backend down)
     # -------------------------
