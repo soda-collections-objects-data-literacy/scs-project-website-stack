@@ -60,7 +60,16 @@ main() {
   waitForDatabase
 
   if ! isDrupalInstalled; then
-    importDatabase
+    if ! importDatabase; then
+      echo "Installing Drupal..."
+      drush site:install standard \
+        --db-url="${DB_DRIVER}://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}" \
+        --site-name="${DRUPAL_SITE_NAME}" \
+        --account-name="${DRUPAL_ADMIN_USER}" \
+        --account-pass="${DRUPAL_ADMIN_PASSWORD}" \
+        --account-mail="${DRUPAL_ADMIN_EMAIL}" \
+        --yes
+    fi
   else
     echo "Drupal is already installed, skipping database import."
   fi
@@ -69,8 +78,8 @@ main() {
   echo "Starting PHP-FPM..."
   php-fpm -D
 
-  # Start NGINX in foreground.
-  echo "Starting NGINX..."
+  # Start Apache in foreground.
+  echo "Starting Apache..."
   exec "$@"
 }
 

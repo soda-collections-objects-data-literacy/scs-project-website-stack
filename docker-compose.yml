@@ -13,12 +13,16 @@ services:
       - ./volumes/drupal-root:/opt/drupal
       - ./volumes/database/state:/var/database_state
     environment:
-      DB_DRIVER: ${PROJECT_WEBSITE_DB_DRIVER}
-      DB_HOST: ${PROJECT_WEBSITE_DB_HOST}
-      DB_NAME: ${PROJECT_WEBSITE_DB_NAME}
-      DB_PASSWORD: ${PROJECT_WEBSITE_DB_PASSWORD}
-      DB_PORT: ${PROJECT_WEBSITE_DB_PORT}
-      DB_USER: ${PROJECT_WEBSITE_DB_USER}
+      DB_DRIVER: ${DB_DRIVER:-mysql}
+      DB_HOST: ${DB_HOST:-scs-project-website--database}
+      DB_NAME: ${DB_NAME:-project-website}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:-project-website}
+      DRUPAL_SITE_NAME: ${DRUPAL_SITE_NAME:-"SCS Project Website"}
+      DRUPAL_ADMIN_USER: ${DRUPAL_ADMIN_USER:-admin}
+      DRUPAL_ADMIN_PASSWORD: ${DRUPAL_ADMIN_PASSWORD:-admin}
+      DRUPAL_ADMIN_EMAIL: ${DRUPAL_ADMIN_EMAIL:-admin@example.com}
       REDIS_HOST: scs-project-website--redis
       REDIS_PORT: 6379
     ports:

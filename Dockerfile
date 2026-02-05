@@ -152,6 +152,9 @@ RUN if [ "$MODE" = "production" ]; then \
       sed -i 's|error_log /var/log/nginx/error.log warn;|error_log off;|' /etc/nginx/nginx.conf; \
     fi
 
+# Install drush
+RUN composer require drush/drush
+
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
