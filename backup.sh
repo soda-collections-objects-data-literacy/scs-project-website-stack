@@ -27,7 +27,7 @@ mkdir -p ${TMP_DIR}
 
 echo "Backing up project website database..."
 # Backup the project website database.
-docker exec scs--database mariadb-dump -u${PROJECT_WEBSITE_DB_USER} -p${PROJECT_WEBSITE_DB_PASSWORD} ${PROJECT_WEBSITE_DB_NAME} > ${TMP_DIR}/${PROJECT_WEBSITE_DB_NAME}.sql
+docker exec "${SCS_CONTAINER_DATABASE}" mariadb-dump -u${PROJECT_WEBSITE_DB_USER} -p${PROJECT_WEBSITE_DB_PASSWORD} ${PROJECT_WEBSITE_DB_NAME} > ${TMP_DIR}/${PROJECT_WEBSITE_DB_NAME}.sql
 # Tar the dump.
 
 TAR_DIR=/srv/backups/project-website/${TIMESTAMP}
