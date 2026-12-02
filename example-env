@@ -28,4 +28,5 @@ DRUPAL_ADMIN_EMAIL=email@email.com
 # Image Versions
 DATABASE_IMAGE_VERSION=11.5.2
 REDIS_IMAGE_VERSION=8-alpine
-VARNISH_IMAGE_VERSION=1.0.0
+# 1.0.0 never starts here: its VCL names a backend host "drupal".
+SCS_VARNISH_IMAGE_VERSION=1.3.0
